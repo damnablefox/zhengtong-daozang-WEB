@@ -1,0 +1,28 @@
+# 构建与编辑工具
+.workbuddy/
+.vscode/
+.idea/
+*.code-workspace
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地备份与临时产物
+*.bak
+*.tmp
+*.log
+_merge/
+_merge2/
+_net_build/
+_old_images/
+
+# 影像资源（本项目不含任何影像文件，仅保存索引页）
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.pdf
+!docs/**/*.png

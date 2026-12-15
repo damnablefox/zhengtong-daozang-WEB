@@ -95,6 +95,7 @@
   .res select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
   main{padding:24px 0 56px;position:relative;z-index:1}
+  main.wrap{padding:24px 30px 56px}
   .hint{color:var(--muted);font-size:12.5px;margin:0 0 14px;letter-spacing:.04em}
   .hint b{color:var(--accent);font-weight:500}
 
@@ -118,7 +119,9 @@
 
   footer{border-top:1px solid var(--line);padding:24px 0 60px;color:var(--muted);font-size:12.5px;line-height:2;position:relative;z-index:1}
   footer b{color:var(--ink-2);font-weight:500;font-family:var(--f-song);letter-spacing:.08em}
-  footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px;margin:0 5px;transition:.16s}
+    footer p{margin:0;padding-left:4.8em;text-indent:-4.8em}
+  footer p b.k{display:inline-block;width:4.8em;text-indent:0;color:var(--ink-2);font-weight:500;font-family:var(--f-song);letter-spacing:.12em}
+footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px;margin:0 5px;transition:.16s}
   footer a.src:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
   code{background:rgba(110,90,60,.09);padding:1px 6px;border-radius:2px;font-family:Consolas,monospace;font-size:11.5px;color:var(--ink-2)}
   .toast{
@@ -256,10 +259,10 @@
 </main>
 
 <footer class="wrap">
-  <p><b>來源</b>　中國國家圖書館「中華古籍資源庫 · 數字古籍」藏明正統十年內府刻本《道藏》（善本書號 02607）與明萬曆刻本《續道藏》（02608）。<a class="src" href="http://read.nlc.cn/allSearch/searchDetail?searchType=all&showType=1&indexName=data_892&fid=411999005947" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸中國國家圖書館所有，本頁僅作目錄索引與取用導航。</p>
-  <p><b>取用</b>　冊級書影 <code>read.nlc.cn/img1/img892/{對象號}.jpg</code>；全冊翻閱 <code>read.nlc.cn/OutOpenBook/OpenObjectBook?aid=892&amp;bid={bid}.0</code>。每冊附國圖原始對象號（<code>SBGJ</code> 起首）與 bid，可據此自行拼接。</p>
-  <p><b>說明</b>　國圖對《道藏》僅公開<b>每冊一張書影</b>，不提供逐頁公開圖片；逐頁內容須在官方閱讀器中查閱。原始 PDF 為本地版所存，本版不含。</p>
-  <p><b>用法</b>　快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空；每冊提供「查看冊名頁」與「官方閱讀器」兩個入口。</p>
+  <p><b class="k">來源</b>中國國家圖書館「中華古籍資源庫 · 數字古籍」藏明正統十年內府刻本《道藏》（善本書號 02607）與明萬曆刻本《續道藏》（02608）。<a class="src" href="http://read.nlc.cn/allSearch/searchDetail?searchType=all&showType=1&indexName=data_892&fid=411999005947" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸中國國家圖書館所有，本頁僅作目錄索引與取用導航。</p>
+  <p><b class="k">結構</b>全帙 4,752 冊：善本 02607《道藏》4,568 冊（187,883 頁），02608《續道藏》184 冊（11,476 頁）；每冊對應一個館藏對象號（<code>SBGJ</code> 起首）與 <code>bid</code>。國圖僅公開<b>每冊一張冊名頁書影</b>（564 × 858），不提供逐頁公開圖片；逐頁內容須在官方閱讀器中查閱。</p>
+  <p><b class="k">取用</b>冊級書影 <code>read.nlc.cn/img1/img892/{對象號}.jpg</code>（需 <code>Referer: http://read.nlc.cn/</code>）；官方閱讀器 <code>read.nlc.cn/OutOpenBook/OpenObjectBook?aid=892&amp;bid={bid}.0</code>。每冊附對象號與 bid，可據此自行拼接。</p>
+  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。冊次索引每行提供「查看冊名頁」（頁內彈層，顯示該冊書影，可「官方閱覽器 ↗」轉官方閱讀器）與「官方閱讀器」兩個入口；彈層內 <code>↑</code> <code>↓</code> 換冊，<code>Esc</code> 關閉。</p>
 </footer>
 <div class="toast" id="toast"></div>
 <div class="cover" id="coverView" hidden>
@@ -274,7 +277,7 @@
       <div class="vs-k vs-head"><span>冊次</span><span class="vs-page" id="vsPager"></span></div>
       <div class="vs-list" id="vsList"></div>
     </div>
-    <div class="vf">← → 換冊　PageUp / PageDown<br>Esc 關閉</div>
+    <div class="vf">↑ ↓ 換冊<br>Esc 關閉</div>
   </aside>
   <div class="cmain">
   <div class="cbar">
@@ -531,6 +534,11 @@ function showCover(){
 function covGo(d){
   COV.idx = Math.min(Math.max(COV.idx + d, 0), ROWS.length - 1);
   showCover();
+  if(VS.cur !== COV.idx){
+    VS.cur = COV.idx;
+    VS.page = Math.floor(COV.idx / VS.per) + 1;
+    vsRender();
+  }
 }
 function covClose(){
   ztCloseZone();
@@ -541,8 +549,9 @@ function covClose(){
 document.addEventListener('keydown', e => {
   const el = document.getElementById('coverView');
   if(!el || el.hidden) return;
-  if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); covGo(1); }
-  else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); covGo(-1); }
+  if(e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); covGo(-1); }
+  else if(e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); covGo(1); }
+  else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); }
   else if(e.key === 'Escape'){ covClose(); }
 });
 

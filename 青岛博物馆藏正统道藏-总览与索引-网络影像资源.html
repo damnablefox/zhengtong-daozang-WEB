@@ -89,6 +89,7 @@
   .search::after{content:"";position:absolute;left:21px;top:calc(50% + 4px);width:6px;height:1.5px;background:var(--muted);transform:rotate(45deg)}
 
   main{padding:24px 0 56px;position:relative;z-index:1}
+  main.wrap{padding:24px 30px 56px}
   .hint{color:var(--muted);font-size:12.5px;margin:0 0 14px;letter-spacing:.04em}
   .hint b{color:var(--accent);font-weight:500}
 
@@ -112,7 +113,9 @@
   /* ── 页脚 ── */
   footer{border-top:1px solid var(--line);padding:24px 0 60px;color:var(--muted);font-size:12.5px;line-height:2;position:relative;z-index:1}
   footer b{color:var(--ink-2);font-weight:500;font-family:var(--f-song);letter-spacing:.08em}
-  footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px;margin:0 5px;transition:.16s}
+    footer p{margin:0;padding-left:4.8em;text-indent:-4.8em}
+  footer p b.k{display:inline-block;width:4.8em;text-indent:0;color:var(--ink-2);font-weight:500;font-family:var(--f-song);letter-spacing:.12em}
+footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px;margin:0 5px;transition:.16s}
   footer a.src:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
   code{background:rgba(110,90,60,.09);padding:1px 6px;border-radius:2px;font-family:Consolas,monospace;font-size:11.5px;color:var(--ink-2)}
   .toast{
@@ -294,10 +297,10 @@
 </main>
 
 <footer class="wrap">
-  <p><b>來源</b>　青島市博物館藏明正統十年內府刻版《道藏》，萬曆二十七年敕賜嶗山太清宮，為該館鎮館之寶，入選第一批國家珍貴古籍名錄。<a class="src" href="https://www.4dmodel.com/SuperTwoCustom/QingDao/#/text/24" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸青島市博物館所有，本頁僅作目錄索引與網絡取用導航。</p>
-  <p><b>結構</b>　影像置於 <code>道藏/</code>，按 <code>{函序4位}_{函號}/{函號}_{幅序4位}.jpg</code> 組織。函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。</p>
-  <p><b>規格</b>　單幅為整冊展開長卷（例：23,674 × 720 像素，約 13–15 MB），共 478 函、4,487 幅、57.79 GB，經校驗無缺幅、無壞檔。</p>
-  <p><b>用法</b>　本文件與 <code>道藏/</code> 同級放置即可直接開啟大圖；快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。</p>
+  <p><b class="k">來源</b>青島市博物館藏明正統十年內府刻版《道藏》，萬曆二十七年敕賜嶗山太清宮，為該館鎮館之寶，入選第一批國家珍貴古籍名錄。<a class="src" href="https://www.4dmodel.com/SuperTwoCustom/QingDao/#/text/24" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸青島市博物館所有，本頁僅作目錄索引與網絡取用導航。</p>
+  <p><b class="k">結構</b>共 478 函（480 函位）、4,487 幅、57.79 GB；函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。單幅為整冊展開長卷（例 23,674 × 720 像素，約 13–15 MB），影像路徑 <code>{函序4位}_{函號}/{函號}_{幅序4位}.jpg</code>。</p>
+  <p><b class="k">取用</b>影像直鏈 <code>sit-qingdaobwg.4dage.com{thumb}</code>（響應帶 CORS，可取字節）；函目 API <code>…/api/show/dir/getList/24</code>，函內 <code>…/api/show/content/getList/24?dirId={dirId}</code>。內置閱覽器可縮放、拖動，並可「下載本幅」存為 <code>0001_天_01.jpg</code>。</p>
+  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。函次索引「閱覽全函」、幅次索引「閱覽」與幅號鏈接均開內置閱覽器；<code>←</code> <code>→</code> 換幅（不跨函），<code>↑</code> <code>↓</code> 換函，<code>Esc</code> 關閉。</p>
 </footer>
 <div class="toast" id="toast"></div>
 <div class="viewer" id="viewer" hidden>
@@ -314,7 +317,7 @@
       <div class="vs-k">千字文函次</div>
       <div class="vs-funs" id="vsFuns"></div>
     </div>
-    <div class="vf">← → 換幅　Home / End 首末<br>滾輪縮放　拖動平移<br>Esc 關閉</div>
+    <div class="vf">← → 換幅　↑ ↓ 換函<br>滾輪縮放　拖動平移<br>Esc 關閉</div>
   </aside>
   <div class="vmain">
   <div class="vbar">
@@ -638,11 +641,20 @@ function applyZoom(){
     st.scrollTop = iy * k - oy;
   }, {passive: false});
 })();
+function stepFun(d){
+  const list = FUNS.filter(x => x[2] > 0);
+  const i = list.findIndex(x => x[0] === V.seq);
+  if(i < 0) return;
+  const n = list[i + d];
+  if(n) openViewer(n[0]);
+}
 document.addEventListener('keydown', e => {
   const v = document.getElementById('viewer');
   if(!v || v.hidden) return;
   if(e.key === 'ArrowRight'){ e.preventDefault(); vGo(V.idx + 1); }
   else if(e.key === 'ArrowLeft'){ e.preventDefault(); vGo(V.idx - 1); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); stepFun(-1); }
+  else if(e.key === 'ArrowDown'){ e.preventDefault(); stepFun(1); }
   else if(e.key === 'Escape'){ vClose(); }
 });
 
