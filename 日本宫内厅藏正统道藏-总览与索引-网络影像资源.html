@@ -225,6 +225,11 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
   .vside .vs-pg:disabled{opacity:.35;cursor:default}
   .vside .vs-pgi{width:34px;text-align:center;padding:0 2px;border:1px solid var(--line-2);border-radius:2px;background:rgba(255,255,255,.7);font-family:var(--f-kai);font-size:11px;color:var(--ink-2);outline:none}
   .vside .vs-pgi:focus{border-color:var(--accent);color:var(--accent)}
+
+  /* 朱紅藏本印章：可點擊跳轉 GitHub 倉庫 */
+  a.mark,a.vmark,a.seal{text-decoration:none;cursor:pointer;transition:opacity .16s}
+  a.mark:hover,a.vmark:hover,a.seal:hover{opacity:.78}
+  a.mark:active,a.vmark:active,a.seal:active{transform:rotate(-3deg) scale(.94)}
 </style>
 </head>
 <body>
@@ -245,7 +250,7 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
         </div>
         <p class="intro">此本為明英宗正統十年（1445）內府刊《道藏》之全帙，用<b>唐紙</b>印造，開本特大，舊藏紅葉山文庫。書陵部又於昭和二十九年購入護持會本，凡後收者皆註「当部配本」。全書存 <b>1,278 種</b>（含《續道藏》二種），分裝 <b>4,139 帖</b>、<b>97,868 頁</b>，逐帖提供 IIIF 影像；本頁即其目錄索引與下載導航，可自定影像解析度。</p>
       </div>
-      <div class="seal">日本<br>藏本</div>
+      <a class="seal" href="https://github.com/damnablefox/zhengtong-daozang" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang">日本<br>藏本</a>
     </div>
   </div>
 </header>
@@ -276,7 +281,7 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
 <div class="viewer" id="viewer" hidden>
   <aside class="vside">
     <div class="vb">
-      <div class="vbt"><span class="vmark">日</span>宮内廳書陵部</div>
+      <div class="vbt"><a class="vmark" href="https://github.com/damnablefox/zhengtong-daozang" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang">日</a>宮内廳書陵部</div>
       <div class="vbs">4,139 帖 · 97,868 葉<br>1,279 經種 · 唐紙特大</div>
     </div>
     <div class="vnav">

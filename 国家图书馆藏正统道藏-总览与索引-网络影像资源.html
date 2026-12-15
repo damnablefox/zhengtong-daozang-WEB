@@ -217,6 +217,11 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
   .vside .vs-pgi:focus{border-color:var(--accent);color:var(--accent)}
   @media(max-width:880px){.vside{display:none}}
   body.zt-embedded .vside{display:none}
+
+  /* 朱紅藏本印章：可點擊跳轉 GitHub 倉庫 */
+  a.mark,a.vmark,a.seal{text-decoration:none;cursor:pointer;transition:opacity .16s}
+  a.mark:hover,a.vmark:hover,a.seal:hover{opacity:.78}
+  a.mark:active,a.vmark:active,a.seal:active{transform:rotate(-3deg) scale(.94)}
 </style>
 </head>
 <body>
@@ -237,7 +242,7 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
         </div>
         <p class="intro">本庫為中國國家圖書館藏明正統十年內府刻本《道藏》與萬曆刻本《續道藏》之數字影像，<b>4,752 冊</b>、<b>199,359 頁</b>。此版<b>不依賴本地文件</b>：每冊可直取國圖公開的冊級書影，並一鍵跳轉官方閱讀器翻閱全冊；連結均為 read.nlc.cn 原始位址。</p>
       </div>
-      <div class="seal">國圖<br>藏本</div>
+      <a class="seal" href="https://github.com/damnablefox/zhengtong-daozang" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang">國圖<br>藏本</a>
     </div>
   </div>
 </header>
@@ -268,7 +273,7 @@ footer a.src{color:var(--accent);border-bottom:1px solid var(--accent-soft);padd
 <div class="cover" id="coverView" hidden>
   <aside class="vside">
     <div class="vb">
-      <div class="vbt"><span class="vmark">圖</span>國家圖書館</div>
+      <div class="vbt"><a class="vmark" href="https://github.com/damnablefox/zhengtong-daozang" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang">圖</a>國家圖書館</div>
       <div class="vbs">《正統道藏》·《續道藏》<br>4,752 冊 · 199,359 頁</div>
     </div>
     <div class="vnav">
